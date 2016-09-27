@@ -2,7 +2,7 @@ Some actions provide a service rather than explicit task, which depend upon the 
 Any Action whose effect value(s) are equal to the Python Ellipsis object '...' are populated from the goal state of the planner node, which ultimately descends from the Goal state.
 
 ### Example
-`
+```python
 def play_sound(sound_path):
     raise NotImplementedError
 
@@ -12,4 +12,4 @@ class PlaySoundService(Action):
     def on_enter(self, world_state, goal_state):
         sound_path = goal_state['effects']
         play_sound(sound_path)
-`
+```
