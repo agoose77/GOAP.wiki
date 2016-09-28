@@ -9,6 +9,7 @@ from goap.planner import Action
 def play_sound(sound_path):
     raise NotImplementedError
 
+
 class PlaySoundService(Action):
     effects = {'play_sound': ...}
 
@@ -30,6 +31,7 @@ logger = getLogger(__name__)
 
 def play_sound(sound_path):
     raise NotImplementedError
+
 
 class PlaySoundService(Action):
     effects = {'play_sound': ...}
