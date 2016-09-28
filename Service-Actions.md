@@ -1,5 +1,8 @@
+## Effect Plugins
 Some actions provide a service rather than explicit task, which depend upon the goal state (request).
-Any Action whose effect value(s) are equal to the Python `Ellipsis` object `...` are populated from the goal state of the planner node, which ultimately descends from the Goal state.
+Any action whose effect value(s) are equal to the Python `Ellipsis` object `...` resolve their goal state from the goal state of the parent planner node, which ultimately descends from the Goal state.
+
+These effects are called 'Plugins'.
 
 ### Example
 ```python
