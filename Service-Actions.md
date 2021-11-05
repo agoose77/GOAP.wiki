@@ -26,19 +26,18 @@ Preconditions can expose effect 'plugins' using the `expose(name)` function. Thi
 
 ### Example
 ```python
-from goap.planner import Action, expose
-from logging import getLogger
-
-logger = getLogger(__name__)
+from goap.action import Action, reference
+from goap.planner import Planner
 
 
 def play_sound(sound_path):
-    raise NotImplementedError
+    print(f"Listen! {sound_path}")
 
 
 class PlaySoundService(Action):
     effects = {'play_sound': ...}
-    preconditions = {'log_text': expose('play_sound')} # Expose effect value to another service
+    # Expose effect value to another service
+    preconditions = {'log_text': reference('play_sound')}
 
     def on_enter(self, world_state, goal_state):
         sound_path = goal_state['play_sound']
@@ -50,5 +49,19 @@ class LoggerService(Action):
 
     def on_enter(self, world_state, goal_state):
         text = goal_state['log_text']
-        logger.info(text)
+        print(f"Log! {text}")
+
+
+if __name__ == "__main__":
+
+    world_state = {"log_text": None, "play_sound": None}
+    goal_state = {"play_sound": "file://sound.wav"}
+
+    actions = [PlaySoundService(), LoggerService()]
+    plan = Planner(actions, world_state).find_plan_for_goal(goal_state)
+
+    while plan.update():
+        pass
+
+
 ```
