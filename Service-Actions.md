@@ -24,7 +24,7 @@ class PlaySoundService(Action):
 ## Precondition forwarding
 Preconditions can expose effect 'plugins' using the `expose(name)` function. This creates an object which is resolved by the system from the goal state during planning.
 
-###Example
+### Example
 ```python
 from goap.planner import Action, expose
 from logging import getLogger
