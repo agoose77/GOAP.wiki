@@ -1,8 +1,7 @@
 ## Service Actions
 Some actions provide a service rather than explicit task, which depend upon the goal state (request).
-Any action whose effect value(s) are equal to the Python `Ellipsis` object `...` will satisfy any goal (or precondition) that requires the particular symbol.
-
-These effects are called 'services'.
+Any action whose effect value(s) are equal to the Python `Ellipsis` object `...` will satisfy any goal (or precondition) that requires the particular symbol .This is particularly useful as it allows the action to satisfy goals that have not been defined at class definition time.
+These actions/effects are called 'services'. 
 
 ### Example
 ```python
@@ -16,7 +15,7 @@ class PlaySoundService(Action):
 Sometimes, only a certain set of values might actually be valid for a given service. This can be enforced by adding procedural conditions.
 
 ## Precondition forwarding
-Preconditions can expose effect 'plugins' using the `expose(name)` function. This creates an object which is resolved by the system from the goal state during planning.
+Preconditions can pass-through effect values using the `reference(name)` function. This creates an object which is resolved by the system from the goal state during planning. 
 
 ### Example
 ```python
